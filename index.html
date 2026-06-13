@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomin & Merin | Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Cormorant Garamond', Georgia, serif; color: #1a1208; }
+
+
+/* HERO */
+.hero {
+  position: relative; height: 100vh; min-height: 520px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover; background-position: center;
+  filter: brightness(0.38) sepia(0.45);
+  transform: scale(1.04);
+  transition: transform 8s ease;
+}
+.hero-bg.loaded { transform: scale(1); }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(10,6,2,0.15) 0%, rgba(10,6,2,0.7) 100%);
+}
+.hero-content { position: relative; text-align: center; padding: 0 20px; }
+
+.hero-eyebrow {
+  font-size: 11px; letter-spacing: 6px; color: #d4aa60;
+  text-transform: uppercase; margin-bottom: 20px; display: block;
+  font-family: 'EB Garamond', serif;
+}
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+  font-weight: 300; font-style: italic;
+  color: rgba(247,240,227,0.75);
+  letter-spacing: 2px; margin-bottom: 10px; display: block;
+}
+.hero-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 9vw, 6rem);
+  font-weight: 300; color: #f7f0e3; line-height: 1;
+  margin-bottom: 14px; letter-spacing: 3px;
+}
+.hero-amp { color: #d4aa60; font-style: italic; }
+.hero-date {
+  font-size: 13px; letter-spacing: 5px; color: rgba(247,240,227,0.65);
+  text-transform: uppercase; margin-bottom: 36px;
+  font-family: 'EB Garamond', serif;
+}
+
+.divider-line { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 32px; }
+.divider-line::before, .divider-line::after { content: ''; flex: 1; max-width: 90px; height: 1px; background: rgba(212,170,96,0.45); }
+.divider-diamond { width: 7px; height: 7px; background: #d4aa60; transform: rotate(45deg); }
+
+.countdown { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.cd-box {
+  background: rgba(0,0,0,0.42);
+  border: 1px solid rgba(212,170,96,0.3);
+  padding: 12px 18px; min-width: 68px; text-align: center;
+  backdrop-filter: blur(4px);
+}
+.cd-num { font-size: 2rem; font-weight: 300; color: #d4aa60; line-height: 1; display: block; }
+.cd-lbl { font-size: 8px; letter-spacing: 3px; color: rgba(247,240,227,0.5); text-transform: uppercase; margin-top: 5px; display: block; font-family: 'EB Garamond', serif; }
+
+/* PHOTO STRIP */
+.photos-strip {
+  display: grid; grid-template-columns: 1fr 1.6fr 1fr;
+  height: 300px; gap: 3px; background: #0f0b06;
+}
+.photo-cell { overflow: hidden; position: relative; }
+.photo-cell img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.8) sepia(0.22);
+  transition: transform 0.8s ease, filter 0.5s ease;
+  display: block;
+}
+.photo-cell:hover img { transform: scale(1.06); filter: brightness(0.97) sepia(0.05); }
+.photo-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(10,6,2,0.75));
+  padding: 28px 16px 13px;
+  font-size: 9px; letter-spacing: 4px; color: rgba(247,240,227,0.65);
+  text-transform: uppercase; text-align: center;
+  font-family: 'EB Garamond', serif;
+}
+
+/* SECTIONS */
+.section-dark { background: #0f0b06; padding: 60px 20px; }
+.section-light { background: #faf7f0; padding: 60px 20px; }
+
+.eyebrow {
+  font-size: 9px; letter-spacing: 6px; color: #c4963a;
+  text-transform: uppercase; text-align: center; display: block; margin-bottom: 10px;
+  font-family: 'EB Garamond', serif;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-weight: 300; text-align: center; margin-bottom: 42px; letter-spacing: 1px;
+}
+.section-dark .section-title { color: #f7f0e3; }
+.section-light .section-title { color: #1a1208; }
+
+/* EVENT CARDS */
+.events-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px; max-width: 700px; margin: 0 auto;
+}
+.event-card { overflow: hidden; border: 1px solid rgba(212,170,96,0.2); }
+.event-card-img { height: 200px; overflow: hidden; }
+.event-card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.75) sepia(0.2);
+  transition: transform 0.7s ease;
+  display: block;
+}
+.event-card:hover .event-card-img img { transform: scale(1.06); }
+.section-dark .event-card-body { padding: 22px; background: rgba(255,255,255,0.025); border-top: 1px solid rgba(212,170,96,0.13); }
+.section-light .event-card-body { padding: 22px; background: #fff; border-top: 1px solid rgba(180,140,60,0.13); }
+.event-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 400; margin-bottom: 7px;
+}
+.section-dark .event-name { color: #d4aa60; }
+.section-light .event-name { color: #8c6a1a; }
+.event-meta { font-size: 12px; letter-spacing: 1px; margin-bottom: 4px; font-family: 'EB Garamond', serif; }
+.section-dark .event-meta { color: rgba(247,240,227,0.58); }
+.section-light .event-meta { color: #6b5a3a; }
+.map-link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 13px;
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: #c4963a; text-decoration: none; transition: opacity 0.2s;
+  font-family: 'EB Garamond', serif;
+}
+.map-link:hover { opacity: 0.65; }
+.map-link::after { content: '↗'; font-size: 11px; }
+
+/* MOSAIC */
+.photo-mosaic {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 185px 185px; gap: 3px;
+  max-width: 700px; margin: 0 auto;
+}
+.mosaic-cell { overflow: hidden; }
+.mosaic-cell.tall { grid-row: span 2; }
+.mosaic-cell img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.83) sepia(0.18);
+  transition: transform 0.7s ease, filter 0.5s ease;
+  display: block;
+}
+.mosaic-cell:hover img { transform: scale(1.06); filter: brightness(1) sepia(0); }
+
+/* FOOTER */
+.footer-w { background: #0f0b06; border-top: 1px solid rgba(212,170,96,0.18); padding: 44px 20px; text-align: center; }
+.footer-names { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 300; color: #d4aa60; letter-spacing: 4px; margin-bottom: 10px; }
+.footer-verse { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-style: italic; color: rgba(247,240,227,0.4); margin-bottom: 10px; }
+.footer-sub { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: rgba(247,240,227,0.28); font-family: 'EB Garamond', serif; }
+
+@media (max-width: 500px) {
+  .photos-strip { grid-template-columns: 1fr 1fr; height: 220px; }
+  .photos-strip .photo-cell:last-child { display: none; }
+  .photo-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 145px 145px 145px; }
+  .mosaic-cell.tall { grid-row: span 1; }
+}
+</style>
+</head>
+<body>
+
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tagline">Two souls, one blessed journey</span>
+    <span class="hero-eyebrow">Joyfully invite you to celebrate</span>
+    <h1 class="hero-names">Tomin <span class="hero-amp">&</span> Merin</h1>
+    <p class="hero-date">July 13, 2026 &nbsp;·&nbsp; Kerala</p>
+    <div class="divider-line"><div class="divider-diamond"></div></div>
+    <div class="countdown">
+      <div class="cd-box"><span class="cd-num" id="d">—</span><span class="cd-lbl">Days</span></div>
+      <div class="cd-box"><span class="cd-num" id="h">—</span><span class="cd-lbl">Hours</span></div>
+      <div class="cd-box"><span class="cd-num" id="m">—</span><span class="cd-lbl">Mins</span></div>
+      <div class="cd-box"><span class="cd-num" id="s">—</span><span class="cd-lbl">Secs</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO STRIP: rings · bouquet · white flowers (all Unsplash, no people) -->
+<div class="photos-strip">
+  <div class="photo-cell">
+    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=600&q=80" alt="Wedding ring on rose">
+    <div class="photo-caption">Rings</div>
+  </div>
+  <div class="photo-cell">
+    <img src="https://images.unsplash.com/photo-1595467959554-9ffcbf37f10f?auto=format&fit=crop&w=900&q=80" alt="Wedding bouquet">
+    <div class="photo-caption">Flowers</div>
+  </div>
+  <div class="photo-cell">
+    <img src="https://images.unsplash.com/photo-1624016067452-9f4c87dd9917?auto=format&fit=crop&w=600&q=80" alt="Wedding candle">
+    <div class="photo-caption">Light</div>
+  </div>
+</div>
+
+<!-- ENGAGEMENT & RECEPTION -->
+<div class="section-dark">
+  <span class="eyebrow">The Celebration Begins</span>
+  <h2 class="section-title">Engagement & Reception</h2>
+  <div class="events-grid">
+    <div class="event-card">
+      <div class="event-card-img">
+        <img src="https://images.unsplash.com/photo-1671820834050-89eec0d53240?auto=format&fit=crop&w=800&q=80" alt="Candle and flowers">
+      </div>
+      <div class="event-card-body">
+        <div class="event-name">Engagement & Mylanchi</div>
+        <div class="event-meta">July 8, 2026 &nbsp;·&nbsp; 5:00 PM</div>
+        <div class="event-meta">Holy Family Church, East Nattassery</div>
+        <a class="map-link" href="https://www.google.com/maps/search/Holy+Family+Church+East+Nattassery" target="_blank">View location</a>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-card-img">
+        <img src="https://images.unsplash.com/photo-1676853756998-b0ab9273a7bc?auto=format&fit=crop&w=800&q=80" alt="Reception table">
+      </div>
+      <div class="event-card-body">
+        <div class="event-name">Reception</div>
+        <div class="event-meta">July 8, 2026 &nbsp;·&nbsp; Evening</div>
+        <div class="event-meta">Windsor Castle Convention Centre, Kottayam</div>
+        <a class="map-link" href="https://www.google.com/maps/search/Windsor+Castle+Convention+Centre+Kottayam" target="_blank">View location</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEDDING CEREMONY -->
+<div class="section-light">
+  <span class="eyebrow">The Sacred Union</span>
+  <h2 class="section-title">Wedding Ceremony</h2>
+  <div class="events-grid">
+    <div class="event-card">
+      <div class="event-card-img">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80" alt="Wedding table">
+      </div>
+      <div class="event-card-body">
+        <div class="event-name">Holy Mass & Wedding</div>
+        <div class="event-meta">July 13, 2026 &nbsp;·&nbsp; 5:00 PM</div>
+        <div class="event-meta">St. Mary's Knanaya Catholic Church, Pachira</div>
+        <a class="map-link" href="https://www.google.com/maps/search/St+Marys+Knanaya+Catholic+Church+Pachira" target="_blank">View location</a>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-card-img">
+        <img src="https://images.unsplash.com/photo-1603026198288-6a94fa57e2af?auto=format&fit=crop&w=800&q=80" alt="Wedding flowers">
+      </div>
+      <div class="event-card-body">
+        <div class="event-name">Wedding Reception</div>
+        <div class="event-meta">July 13, 2026 &nbsp;·&nbsp; Evening</div>
+        <div class="event-meta">KT Thomas Memorial Hall, Chingavanam</div>
+        <a class="map-link" href="https://www.google.com/maps/search/KT+Thomas+Memorial+Hall+Chingavanam" target="_blank">View location</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="section-dark" style="padding-bottom:0;">
+  <span class="eyebrow">A Glimpse</span>
+  <h2 class="section-title">Moments to Remember</h2>
+  <div class="photo-mosaic">
+    <div class="mosaic-cell tall">
+      <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=600&h=750&q=80" alt="Ring on rose">
+    </div>
+    <div class="mosaic-cell">
+      <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=600&h=370&q=80" alt="Gold ring">
+    </div>
+    <div class="mosaic-cell">
+      <img src="https://images.unsplash.com/photo-1622398925373-3f91b1e275f5?auto=format&fit=crop&w=600&h=370&q=80" alt="Gold ring on white">
+    </div>
+    <div class="mosaic-cell">
+      <img src="https://images.unsplash.com/photo-1595467959554-9ffcbf37f10f?auto=format&fit=crop&w=600&h=370&q=80" alt="Bouquet">
+    </div>
+    <div class="mosaic-cell">
+      <img src="https://images.unsplash.com/photo-1671820834050-89eec0d53240?auto=format&fit=crop&w=600&h=370&q=80" alt="Candle and flowers">
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-w">
+  <div class="footer-names">Tomin & Merin</div>
+  <div class="footer-verse">"What God has joined together, let no one separate."</div>
+  <div class="footer-sub">With blessings of our families &nbsp;·&nbsp; July 2026 &nbsp;·&nbsp; Kerala</div>
+</div>
+
+<script>
+/* ── COUNTDOWN ── */
+const target = new Date("July 13, 2026 17:00:00").getTime();
+function updateClock() {
+  const diff = target - Date.now();
+  if (diff < 0) return;
+  document.getElementById("d").innerText = Math.floor(diff / 86400000);
+  document.getElementById("h").innerText = Math.floor((diff % 86400000) / 3600000);
+  document.getElementById("m").innerText = Math.floor((diff % 3600000) / 60000);
+  document.getElementById("s").innerText = Math.floor((diff % 60000) / 1000);
+}
+setInterval(updateClock, 1000); updateClock();
+
+/* ── HERO IMAGE SLOW ZOOM ── */
+window.addEventListener("load", () => {
+  document.getElementById("heroBg").classList.add("loaded");
+});
+
+/* ── GENERATIVE PIANO MUSIC ── */
+let audioCtx = null;
+let playing = false;
+let masterGain = null;
+let scheduler = null;
+let nextNoteTime = 0;
+
+const btn = document.getElementById("musicBtn");
+
+// Beautiful romantic piano melody — A major, gentle arpeggios + melody
+// Notes: A3 C#4 E4 A4 B4 C#5 E5 (A major scale tones)
+const NOTE_FREQ = {
+  A3:220.00, B3:246.94, Cs4:277.18, D4:293.66, E4:329.63,
+  Fs4:369.99, Gs4:415.30, A4:440.00, B4:493.88, Cs5:554.37,
+  D5:587.33, E5:659.25, Fs5:739.99, A5:880.00
+};
+
+// Melody (note, octave-adjusted freq, duration beats, velocity 0-1)
+const MELODY = [
+  // phrase 1
+  [NOTE_FREQ.E5, 1.5, 0.7], [NOTE_FREQ.Cs5, 0.5, 0.55],
+  [NOTE_FREQ.A4, 1.0, 0.6], [NOTE_FREQ.B4, 1.0, 0.5],
+  [NOTE_FREQ.Cs5, 2.0, 0.65],
+  // phrase 2
+  [NOTE_FREQ.D5, 1.5, 0.68], [NOTE_FREQ.B4, 0.5, 0.5],
+  [NOTE_FREQ.A4, 1.0, 0.6], [NOTE_FREQ.Gs4, 1.0, 0.5],
+  [NOTE_FREQ.A4, 2.0, 0.65],
+  // phrase 3
+  [NOTE_FREQ.Cs5, 1.0, 0.6], [NOTE_FREQ.E5, 1.0, 0.7],
+  [NOTE_FREQ.Fs5, 0.5, 0.65], [NOTE_FREQ.E5, 0.5, 0.6],
+  [NOTE_FREQ.Cs5, 1.0, 0.55], [NOTE_FREQ.A4, 1.0, 0.5],
+  // phrase 4 — resolve
+  [NOTE_FREQ.B4, 1.5, 0.6], [NOTE_FREQ.Gs4, 0.5, 0.45],
+  [NOTE_FREQ.A4, 4.0, 0.7],
+];
+
+// Accompaniment arpeggio pattern (left hand chords)
+const CHORDS = [
+  [NOTE_FREQ.A3, NOTE_FREQ.Cs4, NOTE_FREQ.E4, NOTE_FREQ.A4], // A major
+  [NOTE_FREQ.A3, NOTE_FREQ.Cs4, NOTE_FREQ.E4, NOTE_FREQ.A4],
+  [NOTE_FREQ.D4, NOTE_FREQ.Fs4, NOTE_FREQ.A4, NOTE_FREQ.D5], // D major
+  [NOTE_FREQ.D4, NOTE_FREQ.Fs4, NOTE_FREQ.A4, NOTE_FREQ.D5],
+  [NOTE_FREQ.E4, NOTE_FREQ.Gs4, NOTE_FREQ.B4, NOTE_FREQ.E5], // E major
+  [NOTE_FREQ.A3, NOTE_FREQ.Cs4, NOTE_FREQ.E4, NOTE_FREQ.A4],
+  [NOTE_FREQ.Fs4, NOTE_FREQ.A4, NOTE_FREQ.Cs5],              // F#m
+  [NOTE_FREQ.A3, NOTE_FREQ.Cs4, NOTE_FREQ.E4, NOTE_FREQ.A4],
+];
+
+const BPM = 66;
+const BEAT = 60 / BPM;
+
+let melodyIdx = 0;
+let chordIdx = 0;
+let chordBeatAcc = 0;
+let melodyTime = 0;
+
+function playNote(freq, startTime, duration, vel, type = "sine") {
+  const osc = audioCtx.createOscillator();
+  const gainNode = audioCtx.createGain();
+  osc.connect(gainNode);
+  gainNode.connect(masterGain);
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, startTime);
+  // piano-like envelope
+  gainNode.gain.setValueAtTime(0, startTime);
+  gainNode.gain.linearRampToValueAtTime(vel * 0.4, startTime + 0.02);
+  gainNode.gain.exponentialRampToValueAtTime(vel * 0.18, startTime + duration * BEAT * 0.5);
+  gainNode.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * BEAT * 0.95);
+  osc.start(startTime);
+  osc.stop(startTime + duration * BEAT * 1.1);
+}
+
+function playArpNote(freq, startTime, vel) {
+  // soft plucked string feel
+  playNote(freq, startTime, 1.8, vel * 0.55, "triangle");
+}
+
+function scheduleNotes() {
+  const LOOKAHEAD = 0.25;
+  while (nextNoteTime < audioCtx.currentTime + LOOKAHEAD) {
+    // Melody note
+    const [mFreq, mDur, mVel] = MELODY[melodyIdx % MELODY.length];
+    playNote(mFreq, nextNoteTime, mDur, mVel, "sine");
+
+    // Arpeggiate chord on every beat
+    const chord = CHORDS[chordIdx % CHORDS.length];
+    chord.forEach((f, i) => playArpNote(f, nextNoteTime + i * 0.065, 0.5));
+
+    nextNoteTime += mDur * BEAT;
+    melodyIdx++;
+    chordBeatAcc += mDur;
+    if (chordBeatAcc >= 4) { chordIdx++; chordBeatAcc = 0; }
+  }
+}
+
+function startMusic() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(0.55, audioCtx.currentTime + 2.5);
+    masterGain.connect(audioCtx.destination);
+    nextNoteTime = audioCtx.currentTime + 0.1;
+    melodyIdx = 0; chordIdx = 0; chordBeatAcc = 0;
+  } else {
+    masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+    masterGain.gain.setValueAtTime(masterGain.gain.value, audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(0.55, audioCtx.currentTime + 1.2);
+  }
+  scheduler = setInterval(scheduleNotes, 100);
+  playing = true;
+  btn.textContent = "♬";
+  btn.classList.add("playing");
+}
+
+function stopMusic() {
+  if (scheduler) clearInterval(scheduler);
+  if (masterGain) {
+    masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+    masterGain.gain.setValueAtTime(masterGain.gain.value, audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1.5);
+  }
+  playing = false;
+  btn.textContent = "♪";
+  btn.classList.remove("playing");
+}
+
+btn.addEventListener("click", () => {
+  if (playing) { stopMusic(); } else { startMusic(); }
+});
+
+// Auto-start on first user interaction anywhere on page
+document.addEventListener("click", function autoStart(e) {
+  if (e.target === btn) return;
+  if (!playing) startMusic();
+  document.removeEventListener("click", autoStart);
+}, { once: false });
+</script>
+</body>
+</html>
